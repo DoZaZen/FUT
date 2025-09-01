@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>DodoGG Weekend League Counter</title>
+<style>
+body {
+  margin: 0;
+  background: #181820;
+  color: #fff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.counter-main {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 30px;
+}
+.counter-box {
+  padding: 30px 25px;
+  border-radius: 24px;
+  background: #232334;
+  box-shadow: 0 2px 20px #000c 0.07;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.counter-label {
+  font-size: 1.2em;
+  margin-bottom: 4px;
+  color: #8ce3f2;
+  letter-spacing: 0.2em;
+  font-weight: bold;
+}
+.counter-value {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.btns {
+  display: flex;
+  gap: 5px;
+}
+.counter-btn {
+  font-size: 1.3em;
+  width: 36px; height: 36px;
+  border-radius: 18px;
+  border: none;
+  background: #222c;
+  color: #8ce3f2;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.counter-btn:hover {
+  background: #8ce3f2;
+  color: #222;
+}
+.logo-area {
+  cursor: pointer;
+  margin: 0 24px;
+  width: 50px; height: 50px;
+  border-radius: 25px;
+  background: #8ce3f2;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.7em; color: #222;
+  font-weight: bold;
+  box-shadow: 0 0 4px #222a;
+  border: 2px solid #fff2;
+}
+.logo-area:hover { background: #ffc300; }
+</style>
+</head>
+<body>
+<div class="counter-main">
+  <div class="counter-box">
+    <div class="counter-label">SIEGE</div>
+    <div class="counter-value" id="winCount">0</div>
+    <div class="btns">
+      <button class="counter-btn" onclick="change('win',1)">+</button>
+      <button class="counter-btn" onclick="change('win',-1)">−</button>
+    </div>
+  </div>
+  <div class="logo-area" onclick="resetCounts()" title="Zurücksetzen">WL</div>
+  <div class="counter-box">
+    <div class="counter-label">NIEDERLAGEN</div>
+    <div class="counter-value" id="lossCount">0</div>
+    <div class="btns">
+      <button class="counter-btn" onclick="change('loss',1)">+</button>
+      <button class="counter-btn" onclick="change('loss',-1)">−</button>
+    </div>
+  </div>
+</div>
+<script>
+let win = 0, loss = 0;
+function update() {
+  document.getElementById('winCount').textContent = win;
+  document.getElementById('lossCount').textContent = loss;
+}
+function change(type, delta) {
+  if (type === 'win') win = Math.max(0, win + delta);
+  if (type === 'loss') loss = Math.max(0, loss + delta);
+  update();
+}
+function resetCounts() {
+  win = 0; loss = 0; update();
+}
+// Optional: Du kannst localStorage aktivieren, damit der Counter nach Neuladen erhalten bleibt
+window.onload = () => {
+  if (localStorage.getItem('dodoGGWins')) win=parseInt(localStorage.getItem('dodoGGWins'));
+  if (localStorage.getItem('dodoGGLoss')) loss=parseInt(localStorage.getItem('dodoGGLoss'));
+  update();
+};
+window.onbeforeunload = () => {
+  localStorage.setItem('dodoGGWins', win);
+  localStorage.setItem('dodoGGLoss', loss);
+};
+</script>
+</body>
+</html>
